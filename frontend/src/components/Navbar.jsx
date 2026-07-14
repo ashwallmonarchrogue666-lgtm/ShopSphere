@@ -1,26 +1,32 @@
+import { Link } from "react-router-dom";
+
 function Navbar() {
   return (
     <nav className="bg-white shadow-md px-8 py-4 flex justify-between items-center">
-      <h1 className="text-2xl font-bold text-blue-600">
+      <Link to="/" className="text-2xl font-bold text-blue-600">
         ShopSphere
-      </h1>
+      </Link>
 
-      <div className="flex gap-6">
-        <a href="/" className="hover:text-blue-600">
+      <div className="flex gap-6 font-medium">
+        <Link to="/" className="hover:text-blue-600">
           Home
-        </a>
+        </Link>
 
-        <a href="/products" className="hover:text-blue-600">
+        <Link to="/products" className="hover:text-blue-600">
           Products
-        </a>
+        </Link>
 
-        <a href="/cart" className="hover:text-blue-600">
+        <Link to="/cart" className="hover:text-blue-600">
           Cart 🛒
-        </a>
+        </Link>
 
-        <a href="/login" className="hover:text-blue-600">
+        <Link to="/login" className="hover:text-blue-600">
           Login
-        </a>
+        </Link>
+
+        <Link to="/register" className="hover:text-blue-600">
+          Register
+        </Link>
       </div>
     </nav>
   );
