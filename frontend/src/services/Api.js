@@ -1,5 +1,18 @@
 const API_BASE_URL = "http://localhost:5000/api";
 
+function getAuthHeaders() {
+  const token = localStorage.getItem("token");
+
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+}
+
+// ----------------------
+// PRODUCTS
+// ----------------------
+
 export async function getProducts() {
   const response = await fetch(`${API_BASE_URL}/products`);
 
@@ -9,4 +22,112 @@ export async function getProducts() {
 
   const data = await response.json();
   return data.products;
+}
+
+// ----------------------
+// AUTH
+// ----------------------
+
+export async function registerUser(userData) {
+  const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Registration failed");
+  }
+
+  return data;
+}
+
+export async function loginUser(userData) {
+  const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Login failed");
+  }
+
+  return data;
+}
+
+// ----------------------
+// CART
+// ----------------------
+
+export async function addToCart(productId, quantity = 1) {
+  const response = await fetch(`${API_BASE_URL}/cart`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: JSON.stringify({
+      productId,
+      quantity,
+    }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to add product to cart");
+  }
+
+  return data;
+}
+export async function getCart() {
+  const response = await fetch(`${API_BASE_URL}/cart`, {
+    method: "GET",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch cart");
+  }
+
+  return data.cart;
+}
+export async function updateCartQuantity(cartId, quantity) {
+  const response = await fetch(`${API_BASE_URL}/cart/${cartId}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: JSON.stringify({
+      quantity,
+    }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update quantity");
+  }
+
+  return data;
+}
+export async function removeCartItem(cartId) {
+  const response = await fetch(`${API_BASE_URL}/cart/${cartId}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to remove item");
+  }
+
+  return data;
 }

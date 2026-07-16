@@ -1,10 +1,16 @@
+import Hero from "../components/Hero";
+import Categories from "../components/Categories";
+import FeaturedProducts from "../components/FeaturedProducts";
+import Footer from "../components/Footer";
+
 function Home() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-5xl font-bold">
-        Welcome to ShopSphere 🚀
-      </h1>
-    </div>
+    <>
+      <Hero />
+      <Categories />
+      <FeaturedProducts />
+      <Footer />
+    </>
   );
 }
 
