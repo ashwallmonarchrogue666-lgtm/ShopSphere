@@ -33,11 +33,15 @@ function ProductCard({ product }) {
   return (
     <div className="bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-2">
 
-      <img
-        src="https://placehold.co/600x400?text=ShopSphere"
-        alt={product.name}
-        className="w-full h-56 object-cover"
-      />
+     <img
+  src={
+    product.image
+      ? `/images/${product.image}`
+      : "https://placehold.co/600x400?text=ShopSphere"
+  }
+  alt={product.name}
+  className="w-full h-56 object-cover"
+/>
 
       <div className="p-5">
 

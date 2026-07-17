@@ -3,6 +3,7 @@ import {
   getCart,
   updateCartQuantity,
   removeCartItem,
+  checkout,
 } from "../services/api";
 
 function Cart() {
@@ -41,6 +42,20 @@ function Cart() {
     await removeCartItem(id);
     fetchCart();
   }
+  async function handleCheckout() {
+  try {
+    const data = await checkout();
+
+    alert(
+      `Order Placed!\n\nOrder ID: ${data.orderId}\nTotal: ₹${data.totalAmount}`
+    );
+
+    fetchCart();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -121,11 +136,18 @@ function Cart() {
 
           <div className="text-right mt-8">
 
-            <h2 className="text-3xl font-bold">
-              Total: ₹{total}
-            </h2>
+  <h2 className="text-3xl font-bold mb-4">
+    Total: ₹{total}
+  </h2>
 
-          </div>
+  <button
+    onClick={handleCheckout}
+    className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold"
+  >
+    Checkout
+  </button>
+
+</div>
         </>
       )}
 

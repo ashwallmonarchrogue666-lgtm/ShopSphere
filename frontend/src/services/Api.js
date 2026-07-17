@@ -131,3 +131,42 @@ export async function removeCartItem(cartId) {
 
   return data;
 }
+export async function checkout() {
+  const response = await fetch(`${API_BASE_URL}/checkout`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Checkout failed");
+  }
+
+  return data;
+}
+export async function getOrders() {
+  const response = await fetch(`${API_BASE_URL}/orders`, {
+    method: "GET",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch orders");
+  }
+
+  return data.orders;
+}
+export async function getProductById(id) {
+  const response = await fetch(`${API_BASE_URL}/products/${id}`);
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch product");
+  }
+
+  return data.product;
+}
