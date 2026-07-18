@@ -35,7 +35,7 @@ async function getAllProducts() {
     return rows;
 }
 // Search Products
-async function searchProducts(search, category) {
+async function searchProducts(search, category, sort) {
 
     let query = "SELECT * FROM products WHERE 1=1";
     const values = [];
@@ -50,7 +50,20 @@ async function searchProducts(search, category) {
         values.push(category);
     }
 
-    query += " ORDER BY created_at DESC";
+
+    if (sort === "price_asc") {
+        query += " ORDER BY price ASC";
+    }
+    else if (sort === "price_desc") {
+        query += " ORDER BY price DESC";
+    }
+    else if (sort === "stock_desc") {
+        query += " ORDER BY stock DESC";
+    }
+    else {
+        query += " ORDER BY created_at DESC";
+    }
+
 
     const [rows] = await db.execute(query, values);
 

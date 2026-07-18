@@ -170,3 +170,74 @@ export async function getProductById(id) {
 
   return data.product;
 }
+export async function createProduct(productData) {
+  const response = await fetch(`${API_BASE_URL}/products`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: JSON.stringify(productData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create product");
+  }
+
+  return data;
+}
+export async function updateProduct(id, productData) {
+  const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: JSON.stringify(productData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update product");
+  }
+
+  return data;
+}
+export async function deleteProduct(id) {
+  const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to delete product");
+  }
+
+  return data;
+}
+export async function searchProducts(search, category, sort) {
+
+  const params = new URLSearchParams();
+
+  if (search) {
+    params.append("search", search);
+  }
+
+  if (category) {
+    params.append("category", category);
+  }
+  if (sort) {
+  params.append("sort", sort);
+}
+
+  const response = await fetch(
+    `${API_BASE_URL}/products/search?${params}`
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Search failed");
+  }
+
+  return data.products;
+}

@@ -10,6 +10,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AdminProducts from "./pages/AdminProducts";
 
 function App() {
   return (
@@ -25,6 +26,10 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/orders" element={<Orders />} />
+        <Route
+    path="/admin/products"
+    element={<AdminProducts />}
+/>
       </Routes>
     </BrowserRouter>
   );

@@ -69,11 +69,12 @@ async function searchProducts(req, res) {
 
     try {
 
-        const { search, category } = req.query;
+        const { search, category, sort } = req.query;
 
         const products = await productModel.searchProducts(
             search,
-            category
+            category,
+            sort
         );
 
         return res.status(200).json({
