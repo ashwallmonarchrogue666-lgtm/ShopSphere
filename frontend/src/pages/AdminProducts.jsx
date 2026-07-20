@@ -20,6 +20,12 @@ const [isEditing, setIsEditing] = useState(false);
 const [search, setSearch] = useState("");
 const [category, setCategory] = useState("");
 const [sort, setSort] = useState("");
+const [stats, setStats] = useState({
+  totalProducts: 0,
+  totalStock: 0,
+  lowStock: 0,
+  categories: 0,
+});
 
   useEffect(() => {
     loadProducts();
@@ -44,6 +50,22 @@ const [sort, setSort] = useState("");
     try {
       const data = await getProducts();
       setProducts(data);
+      setStats({
+  totalProducts: data.length,
+
+  totalStock: data.reduce(
+    (sum, product) => sum + Number(product.stock),
+    0
+  ),
+
+  lowStock: data.filter(
+    (product) => product.stock <= 5
+  ).length,
+
+  categories: new Set(
+    data.map((product) => product.category)
+  ).size,
+});
     } catch (error) {
       console.error(error);
     }
@@ -75,7 +97,7 @@ async function handleUpdateProduct(productData) {
 
   } catch (error) {
     console.error(error);
-    alert(error.message);
+    toast.error(error.message);
   }
 }
 async function handleDeleteProduct(id) {
@@ -116,6 +138,29 @@ function handleEdit(product) {
   + Add Product
 </button>
       </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+  <div className="bg-white rounded-xl shadow p-6">
+    <p className="text-gray-500">Total Products</p>
+    <h2 className="text-3xl font-bold">{stats.totalProducts}</h2>
+  </div>
+
+  <div className="bg-white rounded-xl shadow p-6">
+    <p className="text-gray-500">Total Stock</p>
+    <h2 className="text-3xl font-bold">{stats.totalStock}</h2>
+  </div>
+
+  <div className="bg-white rounded-xl shadow p-6">
+    <p className="text-gray-500">Low Stock</p>
+    <h2 className="text-3xl font-bold text-red-600">{stats.lowStock}</h2>
+  </div>
+
+  <div className="bg-white rounded-xl shadow p-6">
+    <p className="text-gray-500">Categories</p>
+    <h2 className="text-3xl font-bold">{stats.categories}</h2>
+  </div>
+
+</div>
       <div className="flex gap-4 mb-6">
         <select
   value={sort}

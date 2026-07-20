@@ -1,105 +1,325 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ShoppingCart } from "lucide-react";
+import { toast } from "react-hot-toast";
 import { addToCart } from "../services/api";
 
 function ProductCard({ product }) {
+
   const [loading, setLoading] = useState(false);
 
   async function handleAddToCart() {
-    setLoading(true);
     try {
-      await addToCart(product.id, 1);
+      setLoading(true);
+
+      const data = await addToCart(product.id);
+
+      toast.success(data.message || "Product added to cart");
+
     } catch (error) {
-      console.error("Error adding to cart:", error);
+      toast.error(error.message || "Failed to add product");
     } finally {
       setLoading(false);
     }
   }
-  async function handleAddToCart() {
-  try {
-    setLoading(true);
 
-    const data = await addToCart(product.id);
-
-    alert(data.message);
-
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    setLoading(false);
-  }
-}
 
   return (
-    <div className="bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-2">
+    <div
+      className="
+      group
+      bg-gradient-to-b
+      from-white
+      to-gray-50
+      rounded-3xl
+      overflow-hidden
+      border
+      border-gray-100
+      shadow-sm
+      hover:shadow-2xl
+      transition-all
+      duration-300
+      hover:-translate-y-2
+      "
+    >
 
-     <img
-  src={
-    product.image
-      ? `/images/${product.image}`
-      : "https://placehold.co/600x400?text=ShopSphere"
-  }
-  alt={product.name}
-  className="w-full h-56 object-cover"
-/>
 
-      <div className="p-5">
+      {/* IMAGE SECTION */}
 
-        <span className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm mb-3">
+      <div
+        className="
+        relative
+        overflow-hidden
+        bg-gray-100
+        "
+      >
+
+        <img
+          src={
+            product.image
+              ? `/images/${product.image}`
+              : "https://placehold.co/600x400?text=ShopSphere"
+          }
+          onError={(e) => {
+            e.target.src =
+              "https://placehold.co/600x400?text=ShopSphere";
+          }}
+          alt={product.name}
+          className="
+          w-full
+          h-64
+          object-cover
+          transition-transform
+          duration-500
+          group-hover:scale-110
+          "
+        />
+
+
+        {/* Category Badge */}
+
+        <span
+          className="
+          absolute
+          top-4
+          left-4
+          bg-blue-600
+          text-white
+          text-xs
+          px-3
+          py-1
+          rounded-full
+          font-semibold
+          "
+        >
           {product.category}
         </span>
 
-        <h2 className="text-xl font-bold mb-2">
+
+        {/* Bestseller Badge */}
+
+        {product.bestseller && (
+          <span
+            className="
+            absolute
+            top-4
+            right-4
+            bg-yellow-400
+            text-black
+            text-xs
+            px-3
+            py-1
+            rounded-full
+            font-bold
+            "
+          >
+            Bestseller
+          </span>
+        )}
+
+
+      </div>
+
+
+
+      {/* CONTENT */}
+
+      <div className="p-5">
+
+
+        <h2
+          className="
+          text-xl
+          font-bold
+          text-gray-900
+          mb-2
+          line-clamp-1
+          "
+        >
           {product.name}
         </h2>
 
-        <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+
+
+        <p
+          className="
+          text-gray-500
+          text-sm
+          mb-4
+          line-clamp-2
+          "
+        >
           {product.description}
         </p>
 
-        <div className="flex justify-between items-center mb-3">
 
-          <span className="text-2xl font-bold text-blue-600">
-            ₹{product.price}
+
+        {/* PRICE + RATING */}
+
+        <div
+          className="
+          flex
+          justify-between
+          items-center
+          mb-4
+          "
+        >
+
+          <span
+            className="
+            text-2xl
+            font-bold
+            text-blue-600
+            "
+          >
+            ₹{Number(product.price).toLocaleString("en-IN")}
           </span>
 
-          <span className="text-yellow-500">
+
+          <span
+            className="
+            text-yellow-500
+            text-sm
+            "
+          >
             ⭐⭐⭐⭐⭐
           </span>
 
+
         </div>
 
-        <p
-          className={`font-semibold mb-4 ${
-            product.stock > 0 ? "text-green-600" : "text-red-600"
-          }`}
+
+
+
+        {/* STOCK */}
+
+        <div className="mb-5">
+
+          {product.stock > 0 ? (
+
+            <span
+              className="
+              inline-flex
+              bg-green-100
+              text-green-700
+              px-3
+              py-1
+              rounded-full
+              text-xs
+              font-semibold
+              "
+            >
+              ✓ In Stock ({product.stock})
+            </span>
+
+          ) : (
+
+            <span
+              className="
+              inline-flex
+              bg-red-100
+              text-red-700
+              px-3
+              py-1
+              rounded-full
+              text-xs
+              font-semibold
+              "
+            >
+              Out of Stock
+            </span>
+
+          )}
+
+        </div>
+
+
+
+
+        {/* BUTTONS */}
+
+        <div
+          className="
+          flex
+          gap-3
+          "
         >
-          {product.stock > 0
-            ? `In Stock (${product.stock})`
-            : "Out of Stock"}
-        </p>
 
-        <div className="flex gap-3">
 
-        <button
-         onClick={handleAddToCart}
-         disabled={loading}
-         className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition disabled:bg-gray-400">
-         {loading ? "Adding..." : "Add to Cart"}
-        </button>
+          <button
+
+            onClick={handleAddToCart}
+
+            disabled={
+              loading || product.stock === 0
+            }
+
+            className="
+            flex-1
+            flex
+            items-center
+            justify-center
+            gap-2
+            bg-blue-600
+            text-white
+            py-3
+            rounded-xl
+            font-semibold
+            hover:bg-blue-700
+            hover:shadow-lg
+            transition
+            disabled:bg-gray-400
+            "
+          >
+
+            <ShoppingCart size={18}/>
+
+            {
+              loading
+              ? "Adding..."
+              : "Cart"
+            }
+
+          </button>
+
+
+
 
           <Link
+
             to={`/products/${product.id}`}
-            className="flex-1 border border-blue-600 text-blue-600 py-2 rounded-lg text-center hover:bg-blue-600 hover:text-white transition"
+
+            className="
+            flex-1
+            border
+            border-blue-600
+            text-blue-600
+            rounded-xl
+            flex
+            items-center
+            justify-center
+            font-semibold
+            hover:bg-blue-600
+            hover:text-white
+            hover:shadow-lg
+            transition
+            "
           >
+
             View
+
           </Link>
+
 
         </div>
 
+
       </div>
+
+
     </div>
   );
 }
+
 
 export default ProductCard;

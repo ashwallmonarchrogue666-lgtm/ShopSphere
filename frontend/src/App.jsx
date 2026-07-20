@@ -11,10 +11,13 @@ import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminProducts from "./pages/AdminProducts";
+import ProtectedRoute from "./components/ProtectedRoute";
+import TopBar from "./components/TopBar";
 
 function App() {
   return (
     <BrowserRouter>
+      <TopBar />
       <Navbar />
 
       <Routes>
@@ -27,8 +30,12 @@ function App() {
         <Route path="*" element={<NotFound />} />
         <Route path="/orders" element={<Orders />} />
         <Route
-    path="/admin/products"
-    element={<AdminProducts />}
+  path="/admin/products"
+  element={
+    <ProtectedRoute>
+      <AdminProducts />
+    </ProtectedRoute>
+  }
 />
       </Routes>
     </BrowserRouter>

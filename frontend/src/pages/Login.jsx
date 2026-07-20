@@ -31,7 +31,10 @@ function Login() {
 
       // Save JWT Token
       localStorage.setItem("token", data.token);
-
+       localStorage.setItem(
+  "user",
+  JSON.stringify(data.user)
+);
       // Save User
       localStorage.setItem("user", JSON.stringify(data.user));
 
