@@ -1,6 +1,6 @@
 import ProductCard from "../components/ProductCard";
 import { useEffect, useState } from "react";
-import { getProducts } from "../services/api";
+import { getProducts } from "../services/Api";
 import { useSearchParams } from "react-router-dom";
 
 const [searchParams] = useSearchParams();

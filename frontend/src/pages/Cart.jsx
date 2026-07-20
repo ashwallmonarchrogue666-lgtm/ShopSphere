@@ -4,7 +4,7 @@ import {
   updateCartQuantity,
   removeCartItem,
   checkout,
-} from "../services/api";
+} from "../services/Api";
 
 import { Trash2, Plus, Minus, ShoppingBag } from "lucide-react";
 

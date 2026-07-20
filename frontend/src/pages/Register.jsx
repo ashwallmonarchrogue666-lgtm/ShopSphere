@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { registerUser } from "../services/api";
+import { registerUser } from "../services/Api";
 
 function Register() {
   const [formData, setFormData] = useState({

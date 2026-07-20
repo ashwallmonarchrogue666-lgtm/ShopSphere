@@ -11,7 +11,7 @@ import { toast } from "react-hot-toast";
 import {
   getProductById,
   addToCart,
-} from "../services/api";
+} from "../services/Api";
 
 
 function ProductDetails() {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "react-hot-toast";
-import { addToCart } from "../services/api";
+import { addToCart } from "../services/Api";
 
 function ProductCard({ product }) {
 

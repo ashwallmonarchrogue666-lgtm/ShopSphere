@@ -9,7 +9,7 @@ import {
   updateProduct, 
   deleteProduct,
   searchProducts
-} from "../services/api";
+} from "../services/Api";
 
 function AdminProducts() {
   const [products, setProducts] = useState([]);

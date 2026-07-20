@@ -1,8 +1,20 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { Toaster } from "react-hot-toast";
+import './index.css'
+import App from './App.jsx'
 
-createRoot(document.getElementById("root")).render(
+createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <h1>Hello ShopSphere</h1>
-  </StrictMode>
-);
+
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        duration: 3000,
+      }}
+    />
+
+    <App />
+
+  </StrictMode>,
+)

@@ -1,3 +1,4 @@
+// import { AnimatePresence, motion } from "framer-motion";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -1255,14 +1256,6 @@ export default function Navbar({
 
 
             }
-
-
-
-
-
-
-
-
             <div
               className="
                 border-t
@@ -1270,14 +1263,6 @@ export default function Navbar({
                 my-3
               "
             />
-
-
-
-
-
-
-
-
             {
               isLoggedIn ?
 
@@ -1351,14 +1336,6 @@ export default function Navbar({
 
 
                 </div>
-
-
-
-
-
-
-
-
                 {
                   isAdmin &&
 
@@ -1437,12 +1414,7 @@ export default function Navbar({
 
 
               </>
-
-
-
               :
-
-
               <div
                 className="
                   flex
@@ -1450,8 +1422,6 @@ export default function Navbar({
                   gap-3
                 "
               >
-
-
                 <NavLink
 
                   to="/login"
@@ -1469,16 +1439,8 @@ export default function Navbar({
                   "
 
                 >
-
                   Login
-
-
                 </NavLink>
-
-
-
-
-
                 <NavLink
 
                   to="/register"
@@ -1520,16 +1482,7 @@ export default function Navbar({
 
 
       }
-
-
       </AnimatePresence>
-
-
-
-
     </header>
-
-
   );
-
 }
